@@ -1,0 +1,27 @@
+body {
+    background-image: -webkit-linear-gradient(75deg, #68298b 50%, #6feeee 50%);
+    min-height: 1000px;
+}
+
+h1 {
+    padding: 8px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h3{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+    display: flex;
+    justify-self: center;
+}
+
+.card {
+    height: 150px;
+    margin: 30px;
+    padding: 8px;
+}
