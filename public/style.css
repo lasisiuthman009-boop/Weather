@@ -1,9 +1,18 @@
 body{
     background-color: #6feeee;
-    min-height: 1000px;
+    max-width: 1300px;
+    max-height: 720px;
     text-align: center;
+    background-image: url("sulphur-Mount.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
+h1{
+    padding-top: 5%;
+}
 
 .form-div{
     padding: 40px;
@@ -28,15 +37,38 @@ input{
 
 
 button{
-    width: 10%;
-    height: 40px;
+    width: 13%;
+    height: 30px;
     margin-top: 12px;
-    font-size: 0.7rem;
-    padding: 5px;
+    font-size: 0.8rem;
+    padding: 9px;
     border: none;
     border-radius: 30px;
-    background-color: #a3eeee;
+    background-color: #82f7b6;
 }
 button:hover{
     background-color: #d0fafa;
+}
+
+@media (max-width : 720px) {
+    body{
+        padding-top: 30%;
+    }
+    h1{
+        font-size: 3rem;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-weight: 600;
+    }
+    input{
+        width: 45%;
+        height: 20%;
+        font-size: 2rem;
+        padding: 13px;
+    }
+    button{
+        width: 30%;
+        height: 9%;
+        font-size: 1.5rem;
+        padding: 10px;
+    }
 }

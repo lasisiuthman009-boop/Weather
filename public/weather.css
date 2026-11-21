@@ -1,27 +1,89 @@
 body {
-    background-image: -webkit-linear-gradient(75deg, #68298b 50%, #6feeee 50%);
-    min-height: 1000px;
+    background-image: url("coolWeather.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: rgb(29, 28, 28);
+    opacity: 1;
+    max-height: 720px;
+    max-width: 1080px;
+    padding: 0 10%;
+    color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 h1 {
     padding: 8px;
     text-align: center;
-    font-size: 2rem;
+    font-size: 3.5rem;
     font-weight: bold;
-    margin-bottom: 15px;
+    margin: 2%;
 }
 
-h3{
-    font-family: Arial, Helvetica, sans-serif;
+#mainGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 20px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: rgba(rgb(226, 223, 223), green, blue, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 3;
+    overflow: visible;
 }
 
-img {
-    display: flex;
-    justify-self: center;
+
+
+
+#weatherData1 {
+    width: 250px;
+    height: 200px;
+    font-size: 3rem;
+    font-weight: 600;
 }
 
-.card {
-    height: 150px;
-    margin: 30px;
-    padding: 8px;
+#tempH {
+    margin-bottom: 5px;
+}
+
+#temP {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 300;
+}
+
+#weatherData {
+    height: 10%;
+    width: 10%;
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+h5 {
+    margin-bottom: 5px;
+}
+
+p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+
+@media (max-width: 720px) and (max-height: 1700px) {
+    body{
+        padding-top: 20%;
+    }
+
+    #mainGrid {
+        margin-top: 30px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: 500px;
+        height: 500px;
+        padding: 20px;
+    }
 }
