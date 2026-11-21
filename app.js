@@ -1,89 +1,217 @@
-const express = require ("express")
-const https = require ("https")
+const express = require("express")
 const bodyParser = require("body-parser")
+const mongoose = require("mongoose")
+const { name } = require("ejs")
+const date = require(__dirname + "/date.js")
+const _ = require("lodash")
+
 
 
 
 const app = express()
 
+app.use(bodyParser.urlencoded({ extended: true }))
+
 app.set("view engine", "ejs")
-
-
 
 app.use(express.static("public"))
 
+mongoose.connect("mongodb+srv://lasisiuthman009_db_user:Kabiyesi1@cluster0.uiuw3ea.mongodb.net/todolistDB",)
 
-app.use(bodyParser.urlencoded({extended: true}))
+const itemSchema = new mongoose.Schema({
+    name: String,
+})
 
-app.get("/", function(req, res){
-  res.sendFile(__dirname + "/index.html")
+const Item = mongoose.model("Item", itemSchema)
+
+const item1 = new Item({
+    name: "Welcome TO Your ToDo List"
+})
+
+const item2 = new Item({
+    name: "Keep a list of things here"
+})
+
+const item3 = new Item({
+    name: "Hit the checkbox to delete an item"
+})
+
+const userItems = [item1, item2, item3]
+
+const listSchema = {
+    name: String,
+    items: [itemSchema],
+}
+
+const List = mongoose.model("List", listSchema)
+
+async function updating() {
+    try {
+        Item.insertMany(userItems)
+
+    }
+    catch (err) {
+        console.log(err)
+    }
+}
+
+
+
+
+app.get("/", (req, res) => {
+
+
+
+
+    async function working() {
+        try {
+            let items = await Item.find()
+            if (items.length === 0) {
+                updating()
+                res.redirect("/")
+            } else {
+                res.render("list", {
+                    UserTitle: "Today",
+                    newList: items,
+                })
+            }
+
+        }
+        catch (err) {
+            console.log(err)
+        }
+    }
+
+
+
+    working()
+
+
+
 
 
 })
 
-app.post("/", (req,res)=>{
-   
+app.post("/", (req, res) => {
 
-  
+    let userinput = req.body.userInput
+    let listTitle = req.body.list
+
+    const item = new Item({
+        name: userinput
+    })
+
+    if (listTitle === "Today") {
+        item.save()
+        res.redirect("/")
+    } else {
+        async function findingList() {
+            try {
+                let foundList = await List.findOne({ name: listTitle })
+                foundList.items.push(item)
+                foundList.save()
+            } catch(err){
+                console.log(err)
+            }
+            
+        }
+        findingList()
+        res.redirect("/" + listTitle)
+    }
 
 
 
 
 
 
+})
+
+app.post("/delete", (req, res) => {
+    let deletedItem = req.body.userDelete
+    let listName = req.body.listName
+    async function deleting() {
+        try {
+            await
+                Item.deleteOne({ _id: deletedItem })
+            console.log("Successfully Deleted")
+        }
+        catch (err) {
+            console.log(err)
+        }
+
+    }
+    async function secondDel() {
+        try {
+            await
+                List.findOneAndUpdate({ name: listName }, { $pull: { items: { _id: deletedItem } } })
+        }
+        catch (err) {
+            console.log(err)
+        }
+    }
+    if (listName === "Today") {
+        deleting()
+        res.redirect("/")
+    } else {
+        secondDel()
+        res.redirect("/" + listName)
+    }
 
 
-     const query = req.body.cityName
-     const apiKey = "a80c43876a85d961c1eb2c4260bfd434"
-     const units = "metric#"
-     const url = "https://api.openweathermap.org/data/2.5/weather?q=" +query+ "&appid=" +apiKey+ "&units=" + units
-       https.get(url, function(response){
-     
-    
-      response.on("data", (data)=>{
-       const weatherData = JSON.parse(data)
-       const temp = weatherData.main.temp
-       const feelsLike = weatherData.main.feels_like
-       const weatherDes = weatherData.weather[0].description
-       const maxMinTemp = weatherData.main.temp_max + " / " + weatherData.main.temp_min 
-       const icon = weatherData.weather[0].icon
-       const wind = weatherData.wind.speed
-       const humidity = weatherData.main.humidity
-       const imageUrl = "http://openweathermap.org/img/wn/" + icon + "@2x.png"
-       
-       
-      
-       res.render("weather", {
-        cityName: query,
-        temprature: temp,
-        temprature2: feelsLike,
-        weatherCon: weatherDes,
-        windSpeed: wind,
-        humid: humidity,
-        highLow: maxMinTemp,
-        imgStuff: imageUrl,
-       })
+})
 
-      //  res.write("<h1>The weather in " +query+ " is "+ temp + " degree celsius and it features " + weatherDes + "</h1>")
-      //  res.write("<h2>The wind speed is currently " + wind + " m/s (metres per second)</h2>")
-      //  res.write("<img src=" +imageUrl+ " alt='weatherImg'>") 
-      //  res.send()
+app.get("/:page", (req, res) => {
+    let thePage = _.capitalize(req.params.page)
 
-      
-     })
-  })
-  
+
+
+    async function finding() {
+        try {
+
+            let foundItem = await List.findOne({ name: thePage })
+            if (!foundItem) {
+                const list = new List({
+                    name: thePage,
+                    items: userItems,
+                })
+                list.save()
+                console.log("Successfully saved!!")
+                res.redirect("/" + thePage)
+            } else {
+                res.render("list", {
+                    UserTitle: thePage,
+                    newList: foundItem.items,
+                })
+            }
+
+        }
+        catch (err) {
+
+        }
+    }
+
+    finding()
+
+})
+
+app.post("work", (req, res) => {
+    let userinput = req.body.userInput
+    workItems.push(userinput)
+
+    res.redirect("/work")
+})
+
+app.get("/about", (req, res) => {
+    res.render("about")
 })
 
 
 
 
-  
 
 
 
 
-app.listen(3000, function() {
-    console.log("server is working");
-    
+app.listen(3000, () => {
+    console.log("server is working")
 })
