@@ -55,20 +55,19 @@ button:hover{
         padding-top: 30%;
     }
     h1{
-        font-size: 3rem;
+        font-size: 2rem;
         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
         font-weight: 600;
     }
     input{
         width: 45%;
-        height: 20%;
-        font-size: 2rem;
+        height: 13%;
+        font-size: 1rem;
         padding: 13px;
     }
     button{
-        width: 30%;
-        height: 9%;
-        font-size: 1.5rem;
+        width: 35%;
+        height: 5%;
         padding: 10px;
     }
 }
