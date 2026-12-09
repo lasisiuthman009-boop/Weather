@@ -42,7 +42,7 @@ app.post("/", (req,res)=>{
       const temp = weatherData.main.temp
       const feelsLike = weatherData.main.feels_like
       const weatherDes = weatherData.weather[0].description
-      const maxMinTemp = weatherData.main.temp_max + " / " + weatherData.main.temp_min 
+      const maxTemp = weatherData.main.temp_max
       const icon = weatherData.weather[0].icon
       const wind = weatherData.wind.speed
       const humidity = weatherData.main.humidity
@@ -61,7 +61,7 @@ app.post("/", (req,res)=>{
         weatherCon: _.capitalize(weatherDes),
         windSpeed: wind,
         humid: humidity,
-        highLow: maxMinTemp,
+        high: maxTemp,
         imgStuff: imageUrl,
         country: country,
       })
